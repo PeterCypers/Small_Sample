@@ -1,0 +1,40 @@
+bash command:
+find . -name 'add.js' -o -name 'test_rules.md' | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Following the test rules please generate tests for each function."
+
+*****************************   gemma3 response:  *****************************
+
+
+```javascript
+// add.js
+function add(a, b) {
+  return a + b;
+}
+
+function printSum(a, b) {
+  console.log(`The sum of ${a} and ${b} is ${a + b}`);
+}
+```
+
+```javascript
+// test_rules.js
+const add = require('./js/add');
+const printSum = require('./js/add');
+
+describe('add', () => {
+  it('should return the sum of two numbers', () => {
+    expect(add(1, 2)).toBe(3);
+    expect(add(0, 0)).toBe(0);
+    expect(add(-1, 1)).toBe(0);
+    expect(add(1.5, 2.5)).toBe(4);
+  });
+});
+
+describe('printSum', () => {
+  it('should print the sum of two numbers to the console', () => {
+    printSum(1, 2);
+    expect(console.log).toHaveBeenCalledWith("The sum of 1 and 2 is 3");
+  });
+});
+```
+
+*******************************************************************************

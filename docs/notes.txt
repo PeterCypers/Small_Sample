@@ -5,5 +5,42 @@ links to:
 https://zazencodes.com/blog/the-awesome-power-of-an-llm-in-your-terminal
 
 commands to test out:
----------------------
+*********************
+xargs -I {}  ->  xargs: meerdere lijnen, -I {} -> vul dit later in
+sh -c -> sh: start een shell, -c: run als commando
+echo -e -> allow escape sequences
 
+ga naar een bash terminal -> "+" en kies bash
+
+geef de volledige project context aan de LLM:
+----------------------------------------------
+git ls-files | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 'Write a README for this project'
+
+vraag om documentatie te genereren voor de functies in 1 file:(python: docstrings, JS: JSDoc)
+--------------------------------------------------------------
+cat js/main.js | ollama run gemma3 "generate docstrings for each function"
+
+zoek alle javascript files in deze project(en print hun inhoud)(pittig):
+---------------------------------------------------------------
+find . -name '*.js' | xargs -I {} sh -c 'echo -e "\n=== {} ===\n"; cat {}'
+
+1. zoek alle javascript files:
+---------------------------
+find . -name '*.js'
+
+2. sla alle files met functies op in een tekstbestand:
+---------------------------------------------------
+find . -name '*.js' > files.txt
+
+3. laat documentatie maken voor de codebase in het algemeen:
+------------------------------------------------------------
+cat files.txt | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Generate documentation for this codebase."
+
+4. laat JSDocs maken voor elke functie in alle files met functies: (zie expected.txt)
+------------------------------------------------------------------
+$ cat files.txt | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Generate JSDoc for above each function in this co
+debase."
+
+write tests for all functions in a file:
+----------------------------------------
+find . -name 'add.js' -o -name 'test_rules.md' | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Following the test rules please generate tests for each function."

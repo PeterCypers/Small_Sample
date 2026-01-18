@@ -1,0 +1,104 @@
+prompt: Generate JSDoc for above each function in this co
+debase.
+
+expected output:
+
+||| ADD |||
+
+/**
+ * Adds two numbers and returns the result.
+ * @param {number} a - The first number.
+ * @param {number} b - The second number.
+ * @returns {number} The sum of a and b.
+ */
+function add(a, b) {
+  return a + b;
+}
+
+/**
+ * Adds two numbers and prints the result to the console.
+ * @param {number} a - The first number.
+ * @param {number} b - The second number.
+ */
+function printSum(a, b) {
+  console.log(`The sum of ${a} and ${b} is ${a + b}`);
+}
+
+||| TIMES |||
+
+/**
+ * Multiplies two numbers and returns the product.
+ * @param {number} a - The first number.
+ * @param {number} b - The second number.
+ * @returns {number} The product of a and b.
+ */
+function multiply(a, b) {
+  return a * b;
+}
+
+/**
+ * Prints the multiplication table for a number up to a limit.
+ * @param {number} number - The number to generate the table for.
+ * @param {number} limit - The maximum multiplier.
+ */
+function printTimesTable(number, limit) {
+  for (let i = 1; i <= limit; i++) {
+    console.log(`${number} x ${i} = ${number * i}`);
+  }
+}
+
+
+**************************************** gemma3 output *****************************************
+
+```javascript
+/**
+ * Adds two numbers together.
+ * @param {number} a The first number.
+ * @param {number} b The second number.
+ * @returns {number} The sum of a and b.
+ */
+function add(a, b) {
+  return a + b;
+}
+
+/**
+ * Prints the sum of two numbers to the console.
+ * @param {number} a The first number.
+ * @param {number} b The second number.
+ */
+function printSum(a, b) {
+  console.log(`The sum of ${a} and ${b} is ${a + b}`);
+}
+
+/**
+ * Initializes the 'delete-btn' button.  When clicked, it logs "3...2...1...BOOM !!!" to the console.
+ */
+function init() {
+  DESTROY_BTN.onclick = () => {
+    console.log("3...2...1...BOOM !!!");
+  };
+}
+
+/**
+ * Multiplies two numbers together.
+ * @param {number} a The first number.
+ * @param {number} b The second number.
+ * @returns {number} The product of a and b.
+ */
+function multiply(a, b) {
+  return a * b;
+}
+
+/**
+ * Prints the times table for a given number up to a specified limit.
+ * @param {number} number The number for which to generate the times table.
+ * @param {number} limit The upper limit of the times table.
+ */
+function printTimesTable(number, limit) {
+  for (let i = 1; i <= limit; i++) {
+    console.log(`${number} x ${i} = ${number * i}`);
+  }
+}
+```
+
+************************************************************************************************
