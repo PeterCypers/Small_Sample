@@ -1,0 +1,9 @@
+https://www.reddit.com/r/ollama/comments/1k22w6c/how_can_i_give_full_context_of_my_python_project/
+
+comment by "AnomanderRake_"
+links to:
+https://zazencodes.com/blog/the-awesome-power-of-an-llm-in-your-terminal
+
+commands to test out:
+---------------------
+
