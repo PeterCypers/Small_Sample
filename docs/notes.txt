@@ -4,6 +4,12 @@ comment by "AnomanderRake_"
 links to:
 https://zazencodes.com/blog/the-awesome-power-of-an-llm-in-your-terminal
 
+********************************
+markdown file van:
+https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.2.0.md
+********************************
+
+
 commands to test out:
 *********************
 xargs -I {}  ->  xargs: meerdere lijnen, -I {} -> vul dit later in
@@ -44,3 +50,9 @@ debase."
 write tests for all functions in a file:
 ----------------------------------------
 find . -name 'add.js' -o -name 'test_rules.md' | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Following the test rules please generate tests for each function."
+
+small-scale md example:
+-----------------------
+find . -name 'example.md' | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Prompt to gemma3: provided above is the contents of a markdown file, could you give me just the bit about dwarves?"
+
+replace 'example.md' with '3.2.0.md' with caution...
