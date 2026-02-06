@@ -56,3 +56,16 @@ small-scale md example:
 find . -name 'example.md' | xargs -I {} sh -c 'echo "\n=== {} ===\n"; cat {}' | ollama run gemma3 "Prompt to gemma3: provided above is the contents of a markdown file, could you give me just the bit about dwarves?"
 
 replace 'example.md' with '3.2.0.md' with caution...
+
+how many words are in the 3.2.0.md?
+-----------------------------------
+go to folder:
+cd docs/OAS/
+
+wordcount(words):
+wc -w 3.2.0.md
+
+-> 37,768
+
+return to project-root:
+cd ../..
